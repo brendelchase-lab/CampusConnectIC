@@ -1,0 +1,26 @@
+
+/* Basic page styling */
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Main content */
+
+main {
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+/* Sections */
+
+section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+/* Navigation */
+
+nav {
+    padding: 10px;
+}
