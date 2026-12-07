@@ -55,7 +55,7 @@ const campusEvents = [
         category: "Academic",
         date: "2027-01-21",
         time: "7:00 PM",
-        location: "Campus Library",
+        location: "Schewe Library",
         description: "Join fellow students for a group study session and academic support."
     },
 
