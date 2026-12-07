@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CampusConnect - Events</title>
+    <title>CampusConnect - Illinois College Events</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
     <!-- Navigation -->
     <nav style="text-align: right;">
         <a href="index.html">Home</a> |
@@ -22,42 +21,84 @@
 
     <main class="container">
 
-        <h1>Campus Events</h1>
+        <h1>Illinois College Campus Events</h1>
 
         <p>
-            Find events and activities happening around campus
-            and in the surrounding community.
+            Find upcoming events, activities, and opportunities
+            happening at Illinois College in Jacksonville, Illinois.
         </p>
 
         <!-- Event Search -->
-        <section>
+        <section class="mb-4">
             <h2>Search Events</h2>
 
-            <label for="eventSearch">Search by event name:</label>
-            <input type="text" id="eventSearch">
+            <form id="eventSearchForm">
 
-            <button id="eventSearchButton">Search</button>
+                <div class="mb-3">
+                    <label for="eventSearch" class="form-label">
+                        Search by event name or description:
+                    </label>
+
+                    <input
+                        type="text"
+                        id="eventSearch"
+                        class="form-control"
+                        placeholder="Example: basketball, music, study..."
+                    >
+                </div>
+
+                <div class="mb-3">
+                    <label for="eventCategory" class="form-label">
+                        Filter by category:
+                    </label>
+
+                    <select id="eventCategory" class="form-select">
+                        <option value="all">All Events</option>
+                        <option value="Academic">Academic</option>
+                        <option value="Social">Social</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Arts">Arts & Entertainment</option>
+                        <option value="Community">Community Service</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Search Events
+                </button>
+
+                <button type="reset" class="btn btn-secondary">
+                    Clear Search
+                </button>
+
+            </form>
         </section>
 
         <!-- Event Results -->
         <section>
             <h2>Upcoming Events</h2>
 
-            <div id="eventResults">
-                <p>Event information will appear here.</p>
+            <p id="eventCount" aria-live="polite"></p>
+
+            <div id="eventResults" aria-live="polite">
+                <p>Loading events...</p>
             </div>
         </section>
 
         <!-- Campus Activities -->
-        <section>
+        <section class="mt-4">
             <h2>Getting Involved</h2>
 
             <p>
-                College events provide opportunities to meet
+                Illinois College offers opportunities to meet
                 other students, explore interests, and participate
                 in campus activities.
             </p>
         </section>
+
+        <p class="text-muted mt-4">
+            Note: Events currently displayed are fictional examples
+            created for the CampusConnect demonstration.
+        </p>
 
     </main>
 
