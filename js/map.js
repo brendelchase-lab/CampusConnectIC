@@ -13,32 +13,32 @@ const locations = [
     {
         name: "Caine Student Center",
         description: "Student organizations, campus activities, and the IC Store.",
-        coordinates: [39.7193, -90.24708]
+        coordinates: [39.72946653018282, -90.24679876863927]
     },
     {
         name: "Cummings Dining Hall",
         description: "The main campus dining hall, located in the Caine Student Center.",
-        coordinates: [39.7194, -90.24698]
+        coordinates: [39.72911585176507, -90.24726010859034]
     },
     {
         name: "Schewe Library",
         description: "Study spaces, research resources, and library services.",
-        coordinates: [39.7179, -90.24728]
+        coordinates: [39.731250499467414, -90.24614221569882]
     },
     {
         name: "Bruner Fitness and Recreation Center",
         description: "Campus fitness, recreation, and athletic facilities.",
-        coordinates: [39.7205, -90.24818]
+        coordinates: [39.728502360490175, -90.247133983681]
     },
     {
         name: "Baxter Hall",
         description: "Student services, classrooms, and the College Avenue sub shop.",
-        coordinates: [39.7184, -90.24738]
+        coordinates: [39.73062962540991, -90.24715942802273]
     },
     {
         name: "Kirby Learning Center",
         description: "Classrooms, faculty offices, and academic resources.",
-        coordinates: [39.7183, -90.24718]
+        coordinates: [39.73082558868818, -90.24664444389111]
     }
 ];
 

@@ -9,11 +9,11 @@
     --navy: #172b4d;
     --navy-light: #24466d;
     --blue: #3b6ea5;
-    --background: #f3f6fa;
+    --background: #e8eef5;
     --white: #ffffff;
     --text: #333333;
-    --muted: #667085;
-    --border: #e1e6ed;
+    --muted: #596579;
+    --border: #cbd5e1;
 }
 
 /* =========================================
@@ -44,22 +44,25 @@ main.container {
 
 nav {
     background-color: var(--navy);
-    padding: 18px 25px;
-    text-align: center !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    padding: 12px 20px;
+    text-align: center;
 }
 
 nav a {
-    color: var(--white);
+    color: #ffffff;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
     padding: 8px 12px;
-    transition: color 0.2s ease;
 }
 
 nav a:hover {
-    color: #a9c9ed;
+    color: #dbeafe;
     text-decoration: underline;
+}
+
+nav a:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
 }
 
 /* =========================================
@@ -95,13 +98,13 @@ p {
 ========================================= */
 
 section {
-    background-color: var(--white);
+    background-color: #ffffff;
     padding: 25px;
     margin-top: 25px;
     margin-bottom: 25px;
-    border: 1px solid var(--border);
+    border: 1px solid #cbd5e1;
     border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(23, 43, 77, 0.06);
+    box-shadow: 0 4px 12px rgba(23, 43, 77, 0.10);
 }
 
 /* =========================================
@@ -131,8 +134,8 @@ a:hover {
 }
 
 .btn-secondary {
-    background-color: #68778a;
-    border-color: #68778a;
+    background-color: #5c6878;
+    border-color: #5c6878;
 }
 
 .btn {
@@ -167,10 +170,11 @@ select {
 ========================================= */
 
 #eventResults .card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
     margin-bottom: 15px;
-    box-shadow: 0 2px 7px rgba(23, 43, 77, 0.06);
+    box-shadow: 0 2px 6px rgba(23, 43, 77, 0.08);
 }
 
 #eventResults .card-body {
@@ -188,73 +192,28 @@ select {
 
 #weatherDashboard {
     padding: 25px;
-}
-
-.weather-card {
-    padding: 18px;
-    height: 100%;
-}
-
-.current-weather {
-    text-align: center;
-}
-
-.weather-temperature {
-    font-size: 2.5rem;
-    margin: 10px 0;
-}
-
-.forecast-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.forecast-day {
-    padding: 12px 5px;
-    min-width: 0;
-    overflow-wrap: break-word;
-}
-
-.forecast-day h4 {
-    font-size: 0.9rem;
-}
-
-.forecast-day p {
-    font-size: 0.8rem;
-    margin-bottom: 8px;
-}
-
-/* Tablet layout */
-@media (max-width: 992px) {
-    .forecast-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* Mobile layout */
-@media (max-width: 576px) {
-    .forecast-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .weather-card {
-        padding: 15px;
-    }
-
-    #weatherDashboard {
-        padding: 15px;
-    }
-}
-
-#weatherDashboard {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
+.weather-card {
+    background-color: #f5f8fc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    height: 100%;
+    box-shadow: 0 2px 6px rgba(23, 43, 77, 0.06);
+    text-align: left;
+}
+
 .current-weather {
-    text-align: center;
+    text-align: left;
+}
+
+.weather-temperature {
+    font-size: 2.5rem;
+    margin: 10px 0;
 }
 
 .forecast-card {
@@ -268,18 +227,42 @@ select {
 }
 
 .forecast-day {
-    text-align: center;
-    padding: 18px 10px;
+    padding: 18px;
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-align: left;
     background-color: var(--background);
     border-radius: 8px;
 }
 
+.forecast-day h4 {
+    font-size: 0.9rem;
+}
+
+/* Tablet layout */
+@media (max-width: 992px) {
+    .forecast-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
 @media (max-width: 768px) {
     .forecast-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
+/* Smaller mobile layout */
+@media (max-width: 576px) {
+    .weather-card {
+        padding: 15px;
+    }
+
+    #weatherDashboard {
+        padding: 15px;
+    }
+}
 
 /* =========================================
    Campus Map
@@ -308,62 +291,10 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-    outline: 3px solid #e3a82b;
+    outline: 3px solid var(--navy);
     outline-offset: 3px;
 }
 
-/* =========================================
-   Responsive Design
-========================================= */
-
-@media (max-width: 768px) {
-
-    main.container {
-        padding-top: 25px;
-    }
-
-    h1 {
-        font-size: 1.9rem;
-    }
-
-    section {
-        padding: 20px;
-    }
-
-    nav {
-        padding: 12px 8px;
-    }
-
-    nav a {
-        display: inline-block;
-        padding: 7px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    h1 {
-        font-size: 1.6rem;
-    }
-
-    h2 {
-        font-size: 1.3rem;
-    }
-
-    section {
-        padding: 15px;
-    }
-
-    nav a {
-        font-size: 0.9rem;
-        padding: 5px;
-    }
-
-    #campusMap {
-        min-height: 350px;
-    }
-
-    .btn {
-        margin-bottom: 5px;
-    }
+nav a:focus-visible {
+    outline-color: #ffffff;
 }
