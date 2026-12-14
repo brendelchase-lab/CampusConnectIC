@@ -1,26 +1,283 @@
 
-/* Basic page styling */
+/* =========================================
+   CampusConnectIC - Main Stylesheet
+   Modern Navy Theme
+========================================= */
+
+/* Color scheme */
+:root {
+    --navy: #172b4d;
+    --navy-light: #24466d;
+    --blue: #3b6ea5;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #333333;
+    --muted: #667085;
+    --border: #e1e6ed;
+}
+
+/* =========================================
+   General Page Styling
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
 }
 
-/* Main content */
-
-main {
-    padding-top: 20px;
-    padding-bottom: 30px;
+main.container {
+    max-width: 1100px;
+    padding-top: 40px;
+    padding-bottom: 50px;
 }
 
-/* Sections */
-
-section {
-    margin-top: 25px;
-    margin-bottom: 25px;
-}
-
-/* Navigation */
+/* =========================================
+   Navigation
+========================================= */
 
 nav {
+    background-color: var(--navy);
+    padding: 18px 25px;
+    text-align: center !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #a9c9ed;
+    text-decoration: underline;
+}
+
+/* =========================================
+   Headings
+========================================= */
+
+h1 {
+    color: var(--navy);
+    font-size: 2.3rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--navy-light);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--navy-light);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   Content Cards / Sections
+========================================= */
+
+section {
+    background-color: var(--white);
+    padding: 25px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(23, 43, 77, 0.06);
+}
+
+/* =========================================
+   Links
+========================================= */
+
+a {
+    color: var(--blue);
+}
+
+a:hover {
+    color: var(--navy);
+}
+
+/* =========================================
+   Buttons
+========================================= */
+
+.btn-primary {
+    background-color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-primary:hover {
+    background-color: var(--navy-light);
+    border-color: var(--navy-light);
+}
+
+.btn-secondary {
+    background-color: #68778a;
+    border-color: #68778a;
+}
+
+.btn {
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-weight: bold;
+}
+
+/* =========================================
+   Forms
+========================================= */
+
+input,
+select {
+    border-radius: 6px !important;
+}
+
+.form-control,
+.form-select {
     padding: 10px;
+    border: 1px solid #cbd3df;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(59, 110, 165, 0.15);
+}
+
+/* =========================================
+   Event Results
+========================================= */
+
+#eventResults .card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 7px rgba(23, 43, 77, 0.06);
+}
+
+#eventResults .card-body {
+    padding: 20px;
+}
+
+#eventCount {
+    color: var(--muted);
+    font-weight: bold;
+}
+
+/* =========================================
+   Weather
+========================================= */
+
+#weather,
+#forecast {
+    background-color: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   Campus Map
+========================================= */
+
+#campusMap {
+    width: 100%;
+    min-height: 450px;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+#locationList {
+    padding-left: 20px;
+}
+
+#locationList li {
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   Accessibility
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e3a82b;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 768px) {
+
+    main.container {
+        padding-top: 25px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    nav {
+        padding: 12px 8px;
+    }
+
+    nav a {
+        display: inline-block;
+        padding: 7px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        padding: 5px;
+    }
+
+    #campusMap {
+        min-height: 350px;
+    }
+
+    .btn {
+        margin-bottom: 5px;
+    }
 }
