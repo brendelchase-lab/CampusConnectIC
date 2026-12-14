@@ -2,34 +2,107 @@
 // Open-Meteo Weather API
 // Retrieves current weather for Jacksonville, Illinois.
 
+
+// Open-Meteo Weather API
+// Retrieves current weather and a five-day forecast.
+
 async function getWeather() {
 
     const weatherDisplay = document.getElementById("weather");
+    const forecastDisplay = document.getElementById("forecast");
 
-    if (!weatherDisplay) return;
+    if (!weatherDisplay || !forecastDisplay) return;
 
     const latitude = 39.733;
     const longitude = -90.229;
 
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,weather_code`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=5`;
+
+    weatherDisplay.textContent = "Loading current weather...";
+    forecastDisplay.textContent = "Loading forecast...";
 
     try {
-
         const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Weather request failed.");
+        }
+
         const data = await response.json();
 
-        const temperature = data.current.temperature_2m;
-        const humidity = data.current.relative_humidity_2m;
+        const current = data.current;
 
-        weatherDisplay.textContent =
-            `Temperature: ${temperature}°C | Humidity: ${humidity}%`;
+        // Convert weather codes into descriptions
+        function getWeatherDescription(code) {
+
+            if (code === 0) return "Clear Sky";
+            if (code <= 3) return "Partly Cloudy";
+            if (code <= 48) return "Foggy";
+            if (code <= 57) return "Drizzle";
+            if (code <= 67) return "Rain";
+            if (code <= 77) return "Snow";
+            if (code <= 82) return "Rain Showers";
+            if (code <= 86) return "Snow Showers";
+            if (code >= 95) return "Thunderstorms";
+
+            return "Unknown Conditions";
+        }
+
+        // Display current weather
+        weatherDisplay.innerHTML = `
+            <p class="weather-temperature">
+                ${current.temperature_2m}°F
+            </p>
+            <p>${getWeatherDescription(current.weather_code)}</p>
+            <p>Feels Like: ${current.apparent_temperature}°F</p>
+            <p>Humidity: ${current.relative_humidity_2m}%</p>
+            <p>Wind Speed: ${current.wind_speed_10m} mph</p>
+        `;
+
+        // Display five-day forecast
+        forecastDisplay.innerHTML = "";
+
+        data.daily.time.forEach(function(date, index) {
+
+            const forecastDay = document.createElement("div");
+            forecastDay.className = "forecast-day";
+
+            const formattedDate = new Date(date + "T12:00:00")
+                .toLocaleDateString("en-US", {
+                    weekday: "short",
+                    month: "short",
+                    day: "numeric"
+                });
+
+            forecastDay.innerHTML = `
+                <h4>${formattedDate}</h4>
+                <p>${getWeatherDescription(data.daily.weather_code[index])}</p>
+                <p class="forecast-temperatures">
+                    ${data.daily.temperature_2m_max[index]}° /
+                    ${data.daily.temperature_2m_min[index]}°
+                </p>
+            `;
+
+            forecastDisplay.appendChild(forecastDay);
+
+        });
 
     } catch (error) {
 
         weatherDisplay.textContent = "Unable to retrieve weather.";
+        forecastDisplay.textContent = "Unable to retrieve forecast.";
+
         console.error(error);
 
     }
+}
+
+
+// Refresh weather when the button is clicked
+const refreshButton = document.getElementById("refreshWeather");
+
+if (refreshButton) {
+    refreshButton.addEventListener("click", getWeather);
 }
 
 // Run weather function on the homepage

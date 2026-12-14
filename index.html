@@ -35,28 +35,38 @@
             make navigating college life easier for students at
             Illinois College.
         </p>
-        <!-- Weather API -->
-        <section>
-            <h2>Local Weather</h2>
 
+        
+        <!-- Weather Dashboard -->
+        <section id="weatherDashboard">
+
+            <h2>Local Weather</h2>
             <p>Jacksonville, Illinois</p>
 
-            <!-- Current weather -->
-            <div id="weather" aria-live="polite">
-                Loading current weather...
+            <!-- Current Weather -->
+            <div class="weather-card current-weather">
+                <h3>Current Weather</h3>
+
+                <div id="weather" aria-live="polite">
+                    Loading current weather...
+                </div>
+
+                <button id="refreshWeather" class="btn btn-primary mt-3">
+                    Refresh Weather
+                </button>
             </div>
 
-            <!-- Five-day forecast -->
-            <h3>Five-Day Forecast</h3>
+            <!-- Five-Day Forecast -->
+            <div class="weather-card forecast-card">
+                <h3>Five-Day Forecast</h3>
 
-            <div id="forecast">
-                Loading forecast...
+                <div id="forecast" class="forecast-grid" aria-live="polite">
+                    Loading forecast...
+                </div>
             </div>
 
-            <button id="refreshWeather" class="btn btn-secondary mt-2">
-                Refresh Weather
-            </button>
         </section>
+
 
         <section>
             <h2>Campus Events</h2>
@@ -74,14 +84,6 @@
                 and other campus resources.
             </p>
             <a href="ResourcesOnOffCampus.html">View Campus Resources</a>
-        </section>
-
-        <!-- Weather API -->
-        <section>
-            <h2>Local Weather</h2>
-            <p>Jacksonville, Illinois</p>
-
-            <p id="weather">Loading weather...</p>
         </section>
 
     </main>
